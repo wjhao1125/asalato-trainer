@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Asalato Trainer - Preview</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  background: #E8ECF0;
+  color: #1A2333;
+}
+.phone-frame {
+  width: 375px;
+  height: 812px;
+  margin: 20px auto;
+  border: 1px solid #e0e4ea;
+  border-radius: 40px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #F8FAFE 0%, #EEF2F7 100%);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+}
+.status-bar { height: 44px; background: #fff; flex-shrink: 0; }
+.nav-bar {
+  height: 44px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1A2333;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  flex-shrink: 0;
+}
+.page-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  overflow: hidden;
+}
+.tab-switcher {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 0;
+  background: #fff;
+  border-bottom: 1px solid #e8ecf0;
+}
+.tab-btn {
+  padding: 8px 24px;
+  border-radius: 20px;
+  border: 1px solid #d0d5dd;
+  background: transparent;
+  color: #6C7A9C;
+  font-size: 14px;
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, #0056B3, #00C2E0);
+  border-color: transparent;
+  color: #fff;
+}
+.page-view { display: none; height: 100%; }
+.page-view.active { display: flex; flex-direction: column; }
+
+/* Header */
+.header { margin-bottom: 12px; flex-shrink: 0; }
+.title { font-size: 20px; font-weight: 800; color: #0D1B2A; letter-spacing: 1px; }
+.subtitle { font-size: 11px; color: #8896AB; margin-top: 4px; letter-spacing: 0.5px; }
+
+/* Columns */
+.columns-wrapper {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+.column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px 7px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.03), 0 1px 3px rgba(0,0,0,0.02);
+  border: 1px solid rgba(0,0,0,0.03);
+}
+.column-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 7px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #F0F3F7;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.left-title { color: #0056B3; }
+.right-title { color: #00838F; }
+.trick-scroll {
+  flex: 1;
+  overflow-y: auto;
+}
+.trick-item {
+  display: flex;
+  flex-direction: column;
+  padding: 7px 7px;
+  border-radius: 6px;
+  margin-bottom: 5px;
+  background: #F7F9FC;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.trick-item:hover { background: #EFF4FA; }
+.trick-item.active {
+  background: rgba(0, 86, 179, 0.05);
+  border-color: rgba(0, 86, 179, 0.25);
+  box-shadow: 0 1px 4px rgba(0, 86, 179, 0.06);
+}
+.trick-item .name { font-size: 11px; font-weight: 600; color: #1A2333; }
+
+/* Video area */
+.video-preview {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  height: 140px;
+  flex-shrink: 0;
+}
+.video-box {
+  flex: 1;
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+.video-box.combo { flex: none; width: 100%; }
+.video-box .label {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #0056B3;
+  background: rgba(255,255,255,0.92);
+  padding: 1px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(8px);
+}
+.video-box .placeholder-txt { font-size: 11px; color: #9EAAB8; letter-spacing: 0.5px; }
+.video-box .playing-indicator {
+  font-size: 11px;
+  color: #0056B3;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Button */
+.start-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 11px 0;
+  background: #E8ECF2;
+  color: #8896AB;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  letter-spacing: 1px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.start-btn.ready {
+  background: linear-gradient(135deg, #0056B3, #0088CC);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0,86,179,0.18);
+}
+
+/* Practice page */
+.back-pill { display:inline-block; padding:5px 12px; background:#fff; border-radius:15px; font-size:12px; color:#0056B3; font-weight:500; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,0.04); }
+.prac-video-area { flex:1; background:#fff; border-radius:10px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 12px rgba(0,0,0,0.03); margin-bottom:10px; position:relative; overflow:hidden; min-height:0; }
+.prac-video-area .video-tag { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); background:rgba(255,255,255,0.92); padding:3px 12px; border-radius:12px; font-size:11px; font-weight:500; color:#1A2333; border:1px solid rgba(0,0,0,0.04); white-space:nowrap; }
+.prac-panel { background:#fff; border-radius:12px; padding:14px; box-shadow:0 2px 12px rgba(0,0,0,0.03); flex-shrink:0; transition:background-color 0.08s; }
+.prac-panel.pulse { background-color:rgba(0,86,179,0.04); }
+.prac-controls { display:flex; gap:16px; margin-bottom:6px; }
+.prac-ctrl-item { flex:1; text-align:center; }
+.prac-ctrl-label { font-size:9px; color:#8896AB; font-weight:600; letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:4px; }
+.prac-ctrl-row { display:flex; align-items:center; justify-content:center; gap:10px; }
+.prac-ctrl-val { font-size:22px; font-weight:700; color:#0D1B2A; font-family:'DIN Alternate',monospace; min-width:36px; text-align:center; }
+.prac-adj { width:26px; height:26px; border-radius:50%; background:#F0F3F7; display:flex; align-items:center; justify-content:center; font-size:16px; color:#0056B3; font-weight:600; cursor:pointer; user-select:none; }
+.prac-status { text-align:center; font-size:11px; color:#0056B3; font-weight:500; margin-bottom:8px; min-height:16px; letter-spacing:0.5px; }
+.prac-btn { width:100%; padding:10px 0; border-radius:25px; font-size:14px; font-weight:700; border:none; cursor:pointer; letter-spacing:1px; transition:all 0.2s; }
+.prac-btn.start { background:linear-gradient(135deg,#0056B3,#0088CC); color:#fff; box-shadow:0 3px 10px rgba(0,86,179,0.18); }
+.prac-btn.stop { background:#D9383A; color:#fff; box-shadow:0 3px 10px rgba(217,56,58,0.15); }
+
+/* Catalog page */
+.cat-section { margin-bottom: 20px; }
+.cat-header { display:flex; align-items:center; gap:6px; margin-bottom:10px; }
+.cat-bar { width:3px; height:16px; border-radius:2px; }
+.cat-name { font-size:15px; font-weight:700; color:#0D1B2A; }
+.cat-card { background:#fff; border-radius:8px; overflow:hidden; margin-bottom:10px; box-shadow:0 1px 8px rgba(0,0,0,0.03); border:1px solid rgba(0,0,0,0.03); }
+.cat-img { width:100%; height:80px; background:linear-gradient(135deg,#F0F4F8,#E4E9EF); display:flex; align-items:center; justify-content:center; }
+.cat-img::after { content:'图片待添加'; font-size:11px; color:#9EAAB8; }
+.cat-vid { width:100%; height:55px; background:linear-gradient(135deg,#1A2333,#0D1B2A); display:flex; align-items:center; justify-content:center; }
+.cat-vid::after { content:'▶ 视频待添加'; font-size:10px; color:#6C7A9C; }
+.cat-info { padding:10px 12px; }
+.cat-item-name { font-size:14px; font-weight:700; color:#0D1B2A; margin-bottom:4px; }
+.cat-desc { font-size:11px; color:#6C7A9C; line-height:1.5; margin-bottom:8px; }
+.cat-actions { display:flex; gap:8px; }
+.cat-btn { padding:4px 12px; border-radius:10px; font-size:10px; font-weight:500; }
+.cat-btn.buy { background:#F0F3F7; color:#8896AB; }
+</style>
+</head>
+<body>
+<div class="tab-switcher">
+  <button class="tab-btn active" onclick="showPage('index')">技能树</button>
+  <button class="tab-btn" onclick="showPage('practice')">练习室</button>
+  <button class="tab-btn" onclick="showPage('catalog')">种类图鉴</button>
+</div>
+
+<div class="phone-frame">
+  <!-- INDEX PAGE -->
+  <div class="page-view active" id="page-index">
+    <div class="status-bar"></div>
+    <div class="nav-bar">技能树</div>
+    <div class="page-body">
+      <div class="header" style="display:flex;align-items:center;gap:8px;">
+        <img src="CANDELATO002.jpg" style="width:32px;height:32px;border-radius:6px;flex-shrink:0;" />
+        <div>
+          <div class="title">Asalato 技能树</div>
+          <div class="subtitle">分别为左右手选择动作，查看演示视频</div>
+        </div>
+      </div>
+      <div class="columns-wrapper">
+        <div class="column">
+          <div class="column-title left-title">左手</div>
+          <div class="trick-scroll" id="leftScroll"></div>
+        </div>
+        <div class="column">
+          <div class="column-title right-title">右手</div>
+          <div class="trick-scroll" id="rightScroll"></div>
+        </div>
+      </div>
+      <div class="video-preview" id="videoPreview">
+        <div class="video-box"><div class="label">L</div><span class="placeholder-txt">选择左手动作</span></div>
+        <div class="video-box"><div class="label">R</div><span class="placeholder-txt">选择右手动作</span></div>
+      </div>
+      <button class="start-btn" id="startBtn">进入练习室</button>
+      <div class="copyright" style="display:block;text-align:center;font-size:9px;color:#9EAAB8;padding:6px 0;flex-shrink:0;">(c) Candelato 版权所有 · 视频内容未经授权禁止转载</div>
+    </div>
+  </div>
+
+  <!-- PRACTICE PAGE -->
+  <div class="page-view" id="page-practice">
+    <div class="status-bar"></div>
+    <div class="nav-bar">练习室</div>
+    <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;padding:8px 14px 14px;">
+      <!-- 返回 -->
+      <div style="margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;">
+        <span class="back-pill" onclick="showPage('index')">← 技能树</span>
+        <img src="CANDELATO002.jpg" style="width:28px;height:28px;border-radius:5px;" />
+      </div>
+      <!-- 视频区 -->
+      <div class="prac-video-area" id="pracVideoArea">
+        <span class="placeholder-txt">选择动作后显示演示视频</span>
+      </div>
+      <!-- 节拍器面板 -->
+      <div class="prac-panel" id="pracPanel">
+        <div class="prac-controls">
+          <div class="prac-ctrl-item">
+            <span class="prac-ctrl-label">BPM</span>
+            <div class="prac-ctrl-row">
+              <span class="prac-adj" onclick="adjBpm(-5)">−</span>
+              <span class="prac-ctrl-val" id="pracBpm">90</span>
+              <span class="prac-adj" onclick="adjBpm(5)">+</span>
+            </div>
+          </div>
+          <div class="prac-ctrl-item">
+            <span class="prac-ctrl-label">小节</span>
+            <div class="prac-ctrl-row">
+              <span class="prac-adj" onclick="adjBars(-1)">−</span>
+              <span class="prac-ctrl-val" id="pracBars">4</span>
+              <span class="prac-adj" onclick="adjBars(1)">+</span>
+            </div>
+          </div>
+        </div>
+        <div class="slider-wrapper" style="margin:10px 0;">
+          <span class="slider-hint">60</span>
+          <input type="range" class="bpm-slider" id="pracSlider" min="60" max="180" value="90" oninput="setPracBpm(this.value)">
+          <span class="slider-hint">180</span>
+        </div>
+        <div class="prac-status" id="pracStatus"></div>
+        <button class="prac-btn start" id="pracBtn" onclick="togglePrac()">启动</button>
+      </div>
+      <div class="copyright" style="display:block;text-align:center;font-size:9px;color:#9EAAB8;padding:6px 0;flex-shrink:0;">(c) Candelato 版权所有 · 视频内容未经授权禁止转载</div>
+    </div>
+  </div>
+
+  <!-- CATALOG PAGE -->
+  <div class="page-view" id="page-catalog">
+    <div class="status-bar"></div>
+    <div class="nav-bar">种类图鉴</div>
+    <div class="page-body" style="padding:16px;overflow-y:auto;">
+      <div class="header" style="display:flex;align-items:center;gap:8px;">
+        <img src="CANDELATO002.jpg" style="width:32px;height:32px;border-radius:6px;flex-shrink:0;" />
+        <div>
+          <div class="title">Asalato 种类图鉴</div>
+          <div class="subtitle">了解不同材质的特点，找到适合你的球</div>
+        </div>
+      </div>
+
+      <div class="cat-section">
+        <div class="cat-header"><div class="cat-bar" style="background:#2E7D32;"></div><span class="cat-name">天然</span></div>
+        <div class="cat-card"><div class="cat-img"></div><div class="cat-vid"></div><div class="cat-info"><div class="cat-item-name">果实球</div><div class="cat-desc">采用非洲 Kashaka 天然果实制成，音色温润自然，重量轻盈，适合长时间练习。</div><div class="cat-actions"><span class="cat-btn buy">即将上架</span></div></div></div>
+        <div class="cat-card"><div class="cat-img"></div><div class="cat-vid"></div><div class="cat-info"><div class="cat-item-name">藤编球</div><div class="cat-desc">手工藤条编织而成，中空结构内置填充物产生沙沙声。透气轻巧，具有民族工艺美感。</div><div class="cat-actions"><span class="cat-btn buy">即将上架</span></div></div></div>
+      </div>
+
+      <div class="cat-section">
+        <div class="cat-header"><div class="cat-bar" style="background:#1565C0;"></div><span class="cat-name">人造</span></div>
+        <div class="cat-card"><div class="cat-img"></div><div class="cat-vid"></div><div class="cat-info"><div class="cat-item-name">耐打（PP材质）</div><div class="cat-desc">高强度 PP 塑料注塑成型，耐摔耐磨，音色清脆响亮。</div><div class="cat-actions"><span class="cat-btn buy">即将上架</span></div></div></div>
+        <div class="cat-card"><div class="cat-img"></div><div class="cat-vid"></div><div class="cat-info"><div class="cat-item-name">天然材质碎料压制</div><div class="cat-desc">天然材质碎料与树脂高压压制，兼具自然温暖手感与工业化一致性。</div><div class="cat-actions"><span class="cat-btn buy">即将上架</span></div></div></div>
+        <div class="cat-card"><div class="cat-img"></div><div class="cat-vid"></div><div class="cat-info"><div class="cat-item-name">海洋塑料回收</div><div class="cat-desc">由回收海洋塑料再生制造，环保理念与乐器结合。</div><div class="cat-actions"><span class="cat-btn buy">即将上架</span></div></div></div>
+        <div class="cat-card"><div class="cat-img"></div><div class="cat-vid"></div><div class="cat-info"><div class="cat-item-name">不锈钢</div><div class="cat-desc">不锈钢精密加工，极致耐用，音色明亮穿透力强。</div><div class="cat-actions"><span class="cat-btn buy">即将上架</span></div></div></div>
+        <div class="cat-card"><div class="cat-img"></div><div class="cat-vid"></div><div class="cat-info"><div class="cat-item-name">3D打印</div><div class="cat-desc">3D 打印技术定制成型，可自由设计外形与内部结构，支持个性化定制。</div><div class="cat-actions"><span class="cat-btn buy">即将上架</span></div></div></div>
+      </div>
+
+      <div class="cat-section">
+        <div class="cat-header"><div class="cat-bar" style="background:#6A1B9A;"></div><span class="cat-name">静音</span></div>
+        <div class="cat-card"><div class="cat-img"></div><div class="cat-vid"></div><div class="cat-info"><div class="cat-item-name">软木材质</div><div class="cat-desc">天然软木制成，碰撞几乎无声。适合深夜练习、公共场所练习。</div><div class="cat-actions"><span class="cat-btn buy">即将上架</span></div></div></div>
+        <div class="cat-card"><div class="cat-img"></div><div class="cat-vid"></div><div class="cat-info"><div class="cat-item-name">绳编材质</div><div class="cat-desc">棉绳或麻绳紧密编织包裹，触感柔软，碰撞声极低。</div><div class="cat-actions"><span class="cat-btn buy">即将上架</span></div></div></div>
+        <div class="cat-card"><div class="cat-img"></div><div class="cat-vid"></div><div class="cat-info"><div class="cat-item-name">毛线织材质</div><div class="cat-desc">手工毛线钩织外壳，完全静音，手感温暖，冬季练习首选。</div><div class="cat-actions"><span class="cat-btn buy">即将上架</span></div></div></div>
+      </div>
+      <div class="copyright" style="display:block;text-align:center;font-size:9px;color:#9EAAB8;padding:6px 0;flex-shrink:0;">(c) Candelato 版权所有 · 视频内容未经授权禁止转载</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const tricks = [
+  { id:'t1', name:'摇动', en:'Shake', lv:1 },
+  { id:'t2', name:'开放/闭合单手敲击', en:'Open/Close Click', lv:1 },
+  { id:'t3', name:'摇动敲击', en:'FlipFlop', lv:2 },
+  { id:'t4', name:'转手腕敲击', en:'Denden', lv:2 },
+  { id:'t5', name:'上接球', en:'Up Catch', lv:2 },
+  { id:'t6', name:'下接球', en:'Down Catch', lv:2 },
+  { id:'t7', name:'上接球敲击', en:'Up Catch Click', lv:2 },
+  { id:'t8', name:'下接球敲击', en:'Down Catch Click', lv:2 },
+  { id:'t9', name:'旋转', en:'Helicopter', lv:3 },
+  { id:'t10', name:'换球', en:'Air Turn', lv:2 }
+];
+
+let leftSel = '', rightSel = '';
+
+function renderLists() {
+  const leftHtml = tricks.map(t =>
+    `<div class="trick-item ${leftSel===t.id?'active':''}" onclick="selectLeft('${t.id}')">
+      <div><span class="name">${t.name}</span><br><span style="font-size:10px;color:#6C7A9C;">${t.en}</span></div>
+    </div>`
+  ).join('');
+  const rightHtml = tricks.map(t =>
+    `<div class="trick-item ${rightSel===t.id?'active':''}" onclick="selectRight('${t.id}')">
+      <div><span class="name">${t.name}</span><br><span style="font-size:10px;color:#6C7A9C;">${t.en}</span></div>
+    </div>`
+  ).join('');
+  document.getElementById('leftScroll').innerHTML = leftHtml;
+  document.getElementById('rightScroll').innerHTML = rightHtml;
+  updateVideo();
+}
+
+function selectLeft(id) { leftSel = (leftSel===id)?'':id; renderLists(); }
+function selectRight(id) { rightSel = (rightSel===id)?'':id; renderLists(); }
+
+function updateVideo() {
+  const vp = document.getElementById('videoPreview');
+  const btn = document.getElementById('startBtn');
+  const hasL = !!leftSel, hasR = !!rightSel;
+  const leftName = tricks.find(t=>t.id===leftSel)?.name || '';
+  const rightName = tricks.find(t=>t.id===rightSel)?.name || '';
+
+  if (hasL && hasR) {
+    vp.innerHTML = `<div class="video-box combo"><div class="label">组合</div><div class="playing-indicator">▶ ${leftName} + ${rightName}<br><span style="font-size:10px;color:#6C7A9C;">双手组合演示</span></div></div>`;
+  } else {
+    vp.innerHTML = `
+      <div class="video-box"><div class="label">L</div>${hasL?`<div class="playing-indicator">▶ ${leftName}</div>`:'<span class="placeholder-txt">选择左手动作</span>'}</div>
+      <div class="video-box"><div class="label">R</div>${hasR?`<div class="playing-indicator">▶ ${rightName}</div>`:'<span class="placeholder-txt">选择右手动作</span>'}</div>`;
+  }
+  btn.className = 'start-btn' + ((hasL||hasR)?' ready':'');
+}
+
+function showPage(name) {
+  document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'practice') updatePracVideo();
+}
+
+// Practice page logic
+let pracBpm = 90, pracBars = 4, pracPlaying = false, pracTimer = null;
+let pracBeatCount = 0, pracCountIn = 4;
+
+function adjBpm(d) { pracBpm = Math.max(60, Math.min(180, pracBpm+d)); document.getElementById('pracBpm').textContent=pracBpm; document.getElementById('pracSlider').value=pracBpm; }
+function adjBars(d) { pracBars = Math.max(1, Math.min(32, pracBars+d)); document.getElementById('pracBars').textContent=pracBars; }
+function setPracBpm(v) { pracBpm=parseInt(v); document.getElementById('pracBpm').textContent=pracBpm; }
+
+function updatePracVideo() {
+  const area = document.getElementById('pracVideoArea');
+  const hasL = !!leftSel, hasR = !!rightSel;
+  const ln = tricks.find(t=>t.id===leftSel)?.name||'';
+  const rn = tricks.find(t=>t.id===rightSel)?.name||'';
+  if (hasL && hasR) {
+    area.innerHTML = `<div class="playing-indicator" style="text-align:center;">▶ ${ln} + ${rn}<br><span style="font-size:10px;color:#8896AB;">双手组合演示</span></div><div class="video-tag">${ln} + ${rn}</div>`;
+  } else if (hasL) {
+    area.innerHTML = `<div class="playing-indicator" style="text-align:center;">▶ ${ln}<br><span style="font-size:10px;color:#8896AB;">左手演示</span></div><div class="video-tag">左手 · ${ln}</div>`;
+  } else if (hasR) {
+    area.innerHTML = `<div class="playing-indicator" style="text-align:center;">▶ ${rn}<br><span style="font-size:10px;color:#8896AB;">右手演示</span></div><div class="video-tag">右手 · ${rn}</div>`;
+  } else {
+    area.innerHTML = `<span class="placeholder-txt">选择动作后显示演示视频</span>`;
+  }
+}
+
+function togglePrac() {
+  pracPlaying = !pracPlaying;
+  const btn = document.getElementById('pracBtn');
+  if (pracPlaying) {
+    btn.textContent='停止'; btn.className='prac-btn stop';
+    pracBeatCount = 0;
+    pracTick();
+  } else {
+    btn.textContent='启动'; btn.className='prac-btn start';
+    clearTimeout(pracTimer);
+    document.getElementById('pracStatus').textContent='';
+    document.getElementById('pracPanel').classList.remove('pulse');
+  }
+}
+
+function pracTick() {
+  if (!pracPlaying) return;
+  pracBeatCount++;
+  const panel = document.getElementById('pracPanel');
+  const status = document.getElementById('pracStatus');
+  const totalPracBeats = pracBars * 4;
+
+  if (pracBeatCount <= pracCountIn) {
+    status.textContent = `准备... ${pracBeatCount}/4`;
+  } else {
+    const idx = pracBeatCount - pracCountIn;
+    if (idx > totalPracBeats) { togglePrac(); return; }
+    const bar = Math.ceil(idx/4);
+    const beat = ((idx-1)%4)+1;
+    status.textContent = `第 ${bar}/${pracBars} 小节 · 第 ${beat}/4 拍`;
+    panel.classList.add('pulse');
+    setTimeout(()=>panel.classList.remove('pulse'), 60);
+  }
+  pracTimer = setTimeout(pracTick, 60000/pracBpm);
+}
+
+renderLists();
+</script>
+</body>
+</html>

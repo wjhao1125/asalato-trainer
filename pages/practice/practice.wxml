@@ -1,0 +1,120 @@
+<view class="practice-container">
+  <!-- 返回按钮 + Logo -->
+  <view class="back-bar">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-arrow">←</text>
+      <text class="back-text">技能树</text>
+    </view>
+    <image class="logo" src="/CANDELATO002.jpg" mode="aspectFit" />
+  </view>
+
+  <!-- 视频区域 -->
+  <view class="video-area">
+    <block wx:if="{{isComboMode}}">
+      <video
+        id="comboVideo"
+        class="practice-video"
+        src="{{comboVideoUrl}}"
+        autoplay
+        loop
+        muted
+        controls="{{false}}"
+        show-center-play-btn="{{false}}"
+        object-fit="contain"
+        enable-progress-gesture="{{false}}"
+        show-casting-button="{{false}}"
+        picture-in-picture-mode=""
+      ></video>
+      <view class="video-tag">{{leftName}} + {{rightName}}</view>
+    </block>
+    <block wx:elif="{{leftVideoUrl}}">
+      <video
+        id="leftVideo"
+        class="practice-video"
+        src="{{leftVideoUrl}}"
+        autoplay
+        loop
+        muted
+        controls="{{false}}"
+        show-center-play-btn="{{false}}"
+        object-fit="contain"
+        enable-progress-gesture="{{false}}"
+        show-casting-button="{{false}}"
+        picture-in-picture-mode=""
+      ></video>
+      <view class="video-tag">左手 · {{leftName}}</view>
+    </block>
+    <block wx:elif="{{rightVideoUrl}}">
+      <video
+        id="rightVideo"
+        class="practice-video"
+        src="{{rightVideoUrl}}"
+        autoplay
+        loop
+        muted
+        controls="{{false}}"
+        show-center-play-btn="{{false}}"
+        object-fit="contain"
+        enable-progress-gesture="{{false}}"
+        show-casting-button="{{false}}"
+        picture-in-picture-mode=""
+      ></video>
+      <view class="video-tag">右手 · {{rightName}}</view>
+    </block>
+    <block wx:else>
+      <view class="video-empty">
+        <text class="empty-txt">未选择动作</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 节拍器控制面板 -->
+  <view class="metronome-panel {{isBeating ? 'pulse' : ''}}">
+    <view class="control-row">
+      <view class="control-item">
+        <text class="control-label">BPM</text>
+        <view class="control-value-row">
+          <view class="adj-btn" bindtap="decreaseBpm">−</view>
+          <text class="control-value">{{bpm}}</text>
+          <view class="adj-btn" bindtap="increaseBpm">+</view>
+        </view>
+      </view>
+      <view class="control-item">
+        <text class="control-label">小节数</text>
+        <view class="control-value-row">
+          <view class="adj-btn" bindtap="decreaseBars">−</view>
+          <text class="control-value">{{bars}}</text>
+          <view class="adj-btn" bindtap="increaseBars">+</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="slider-row">
+      <text class="slider-hint">60</text>
+      <slider
+        class="bpm-slider"
+        min="60"
+        max="180"
+        value="{{bpm}}"
+        bindchange="onBpmChange"
+        bindchanging="onBpmChanging"
+        activeColor="#0056B3"
+        backgroundColor="#E8ECF2"
+        block-color="#0056B3"
+        block-size="18"
+      />
+      <text class="slider-hint">180</text>
+    </view>
+
+    <view class="status-row" wx:if="{{isPlaying}}">
+      <text class="status-text" wx:if="{{isCountingIn}}">准备... {{countInBeat}}/4</text>
+      <text class="status-text" wx:else>第 {{currentBar}}/{{bars}} 小节 · 第 {{currentBeat}}/4 拍</text>
+    </view>
+
+    <button class="metro-btn {{isPlaying ? 'stop' : 'start'}}" bindtap="toggleMetronome">
+      {{isPlaying ? '停止' : '启动'}}
+    </button>
+  </view>
+
+  <text class="copyright">© Candelato 版权所有 · 视频内容未经授权禁止转载</text>
+</view>

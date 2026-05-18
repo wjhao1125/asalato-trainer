@@ -1,0 +1,123 @@
+<view class="container">
+  <view class="header">
+    <image class="logo" src="/CANDELATO002.jpg" mode="aspectFit" />
+    <text class="title">Asalato 技能树</text>
+    <text class="subtitle">分别为左右手选择动作，查看演示视频</text>
+  </view>
+
+  <!-- 双列技能选择区 -->
+  <view class="columns-wrapper">
+    <!-- 左手列 -->
+    <view class="column">
+      <text class="column-title left-title">左手</text>
+      <scroll-view class="trick-scroll" scroll-y>
+        <view
+          class="trick-card {{leftSelectedId === item.id ? 'active' : ''}}"
+          wx:for="{{entryTricks}}"
+          wx:key="id"
+          bindtap="onSelectLeft"
+          data-id="{{item.id}}"
+        >
+          <text class="trick-name">{{item.name}}</text>
+          <text class="trick-name-en">{{item.nameEn}}</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 右手列 -->
+    <view class="column">
+      <text class="column-title right-title">右手</text>
+      <scroll-view class="trick-scroll" scroll-y>
+        <view
+          class="trick-card {{rightSelectedId === item.id ? 'active' : ''}}"
+          wx:for="{{entryTricks}}"
+          wx:key="id"
+          bindtap="onSelectRight"
+          data-id="{{item.id}}"
+        >
+          <text class="trick-name">{{item.name}}</text>
+          <text class="trick-name-en">{{item.nameEn}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 视频预览区 -->
+  <view class="video-preview">
+    <!-- 组合模式：单个居中视频 -->
+    <block wx:if="{{isComboMode}}">
+      <view class="video-box combo-box">
+        <video
+          class="preview-video"
+          src="{{comboVideoUrl}}"
+          autoplay
+          loop
+          muted
+          controls="{{false}}"
+          show-center-play-btn="{{false}}"
+          object-fit="cover"
+          enable-progress-gesture="{{false}}"
+          show-casting-button="{{false}}"
+          picture-in-picture-mode=""
+        ></video>
+        <view class="video-label">组合演示</view>
+      </view>
+    </block>
+
+    <!-- 分开模式：左右双框 -->
+    <block wx:else>
+      <view class="video-box">
+        <video
+          wx:if="{{leftVideoUrl}}"
+          class="preview-video"
+          src="{{leftVideoUrl}}"
+          autoplay
+          loop
+          muted
+          controls="{{false}}"
+          show-center-play-btn="{{false}}"
+          object-fit="cover"
+          enable-progress-gesture="{{false}}"
+          show-casting-button="{{false}}"
+          picture-in-picture-mode=""
+        ></video>
+        <view wx:else class="video-placeholder">
+          <text class="placeholder-txt">选择左手动作</text>
+        </view>
+        <view class="video-label">L</view>
+      </view>
+
+      <view class="video-box">
+        <video
+          wx:if="{{rightVideoUrl}}"
+          class="preview-video"
+          src="{{rightVideoUrl}}"
+          autoplay
+          loop
+          muted
+          controls="{{false}}"
+          show-center-play-btn="{{false}}"
+          object-fit="cover"
+          enable-progress-gesture="{{false}}"
+          show-casting-button="{{false}}"
+          picture-in-picture-mode=""
+        ></video>
+        <view wx:else class="video-placeholder">
+          <text class="placeholder-txt">选择右手动作</text>
+        </view>
+        <view class="video-label">R</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 开始按钮 -->
+  <button
+    class="start-btn {{canStart ? 'ready' : ''}}"
+    disabled="{{!canStart}}"
+    bindtap="navigateToPractice"
+  >
+    进入练习室
+  </button>
+
+  <text class="copyright">© Candelato 版权所有 · 视频内容未经授权禁止转载</text>
+</view>

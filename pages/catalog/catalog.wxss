@@ -1,0 +1,173 @@
+.catalog-page {
+  height: 100vh;
+  padding: 32rpx;
+  background: linear-gradient(180deg, #F8FAFE 0%, #EEF2F7 100%);
+}
+
+.header {
+  margin-bottom: 36rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.logo {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+.header-text {
+  flex: 1;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 800;
+  display: block;
+  color: #0D1B2A;
+  letter-spacing: 2rpx;
+}
+
+.subtitle {
+  font-size: 22rpx;
+  color: #8896AB;
+  margin-top: 8rpx;
+  display: block;
+  letter-spacing: 1rpx;
+}
+
+/* 分类区块 */
+.category-section {
+  margin-bottom: 40rpx;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.category-bar {
+  width: 6rpx;
+  height: 32rpx;
+  border-radius: 3rpx;
+}
+
+.category-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #0D1B2A;
+  letter-spacing: 1rpx;
+}
+
+/* 子类卡片 */
+.item-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.03);
+  border: 1rpx solid rgba(0, 0, 0, 0.03);
+}
+
+.item-image-area {
+  width: 100%;
+  height: 280rpx;
+  background: #F0F3F7;
+}
+
+.item-image {
+  width: 100%;
+  height: 100%;
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #F0F4F8 0%, #E4E9EF 100%);
+}
+
+.placeholder-txt {
+  font-size: 22rpx;
+  color: #9EAAB8;
+}
+
+/* 视频展示区 */
+.item-video-area {
+  width: 100%;
+  height: 220rpx;
+  background: #0D1B2A;
+}
+
+.item-video {
+  width: 100%;
+  height: 100%;
+}
+
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1A2333 0%, #0D1B2A 100%);
+}
+
+.item-info {
+  padding: 24rpx;
+}
+
+.item-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #0D1B2A;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.item-desc {
+  font-size: 22rpx;
+  color: #6C7A9C;
+  line-height: 1.6;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+/* 操作按钮 */
+.item-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-btn {
+  padding: 10rpx 24rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.video-btn {
+  background: rgba(0, 86, 179, 0.08);
+  color: #0056B3;
+}
+
+.buy-btn {
+  background: #F0F3F7;
+  color: #8896AB;
+}
+
+.copyright-bar {
+  padding: 24rpx 0;
+  text-align: center;
+}
+
+.copyright {
+  font-size: 18rpx;
+  color: #9EAAB8;
+}

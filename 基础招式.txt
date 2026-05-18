@@ -1,0 +1,10 @@
+摇动（shake）
+开放/闭合单手敲击（open/close click）
+摇动敲击（flipflop）
+转手腕敲击（denden）
+上接球 （up catch）
+下接球 （down catch）
+上接球敲击（up catch click）
+下接球敲击（down catch）
+旋转（空拍，交接）（helicopter）
+换球（air trun）

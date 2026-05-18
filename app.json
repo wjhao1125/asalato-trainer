@@ -1,0 +1,35 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/catalog/catalog",
+    "pages/practice/practice"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "Asalato Trainer",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F7FA",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8896AB",
+    "selectedColor": "#0056B3",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "技能树",
+        "iconPath": "assets/icons/skill.png",
+        "selectedIconPath": "assets/icons/skill_active.png"
+      },
+      {
+        "pagePath": "pages/catalog/catalog",
+        "text": "种类图鉴",
+        "iconPath": "assets/icons/catalog.png",
+        "selectedIconPath": "assets/icons/catalog_active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

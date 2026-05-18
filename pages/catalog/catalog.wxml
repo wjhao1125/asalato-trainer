@@ -1,0 +1,69 @@
+<scroll-view class="catalog-page" scroll-y>
+  <view class="header">
+    <image class="logo" src="/CANDELATO002.jpg" mode="aspectFit" />
+    <view class="header-text">
+      <text class="title">Asalato 种类图鉴</text>
+      <text class="subtitle">了解不同材质的特点，找到适合你的球</text>
+    </view>
+  </view>
+
+  <view class="category-section" wx:for="{{categories}}" wx:key="name">
+    <!-- 分类标题 -->
+    <view class="category-header">
+      <view class="category-bar" style="background:{{item.color}};"></view>
+      <text class="category-name">{{item.name}}</text>
+    </view>
+
+    <!-- 子类卡片 -->
+    <view class="item-card" wx:for="{{item.items}}" wx:for-item="sub" wx:key="name">
+      <!-- 图片区 -->
+      <view class="item-image-area">
+        <image wx:if="{{sub.image}}" class="item-image" src="{{sub.image}}" mode="aspectFill" />
+        <view wx:else class="image-placeholder">
+          <text class="placeholder-txt">图片待添加</text>
+        </view>
+      </view>
+
+      <!-- 视频展示区 -->
+      <view class="item-video-area">
+        <video
+          wx:if="{{sub.video}}"
+          class="item-video"
+          src="{{sub.video}}"
+          autoplay="{{false}}"
+          loop
+          muted
+          controls="{{true}}"
+          show-center-play-btn="{{true}}"
+          object-fit="cover"
+          enable-progress-gesture="{{false}}"
+          show-casting-button="{{false}}"
+          picture-in-picture-mode=""
+        ></video>
+        <view wx:else class="video-placeholder">
+          <text class="placeholder-txt">视频待添加</text>
+        </view>
+      </view>
+
+      <!-- 信息区 -->
+      <view class="item-info">
+        <text class="item-name">{{sub.name}}</text>
+        <text class="item-desc">{{sub.desc}}</text>
+
+        <!-- 操作按钮 -->
+        <view class="item-actions">
+          <view class="action-btn buy-btn">
+            <text>{{sub.buyLink ? '购买' : '即将上架'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部版权 -->
+  <view class="copyright-bar">
+    <text class="copyright">© Candelato 版权所有 · 视频内容未经授权禁止转载</text>
+  </view>
+
+  <view style="height: 40rpx;"></view>
+</scroll-view>

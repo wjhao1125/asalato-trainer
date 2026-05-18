@@ -1,0 +1,226 @@
+.practice-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: linear-gradient(180deg, #F8FAFE 0%, #EEF2F7 100%);
+}
+
+/* 返回栏 */
+.back-bar {
+  padding: 16rpx 28rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 10rpx;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 20rpx;
+  background: #FFFFFF;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.back-arrow {
+  font-size: 28rpx;
+  color: #0056B3;
+}
+
+.back-text {
+  font-size: 24rpx;
+  color: #0056B3;
+  font-weight: 500;
+}
+
+/* 视频区域 */
+.video-area {
+  flex: 1;
+  margin: 0 28rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.04);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.practice-video {
+  width: 100%;
+  height: 100%;
+}
+
+.video-tag {
+  position: absolute;
+  bottom: 20rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.92);
+  padding: 8rpx 24rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #1A2333;
+  backdrop-filter: blur(8px);
+  border: 1rpx solid rgba(0, 0, 0, 0.04);
+  white-space: nowrap;
+}
+
+.video-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.empty-txt {
+  font-size: 26rpx;
+  color: #9EAAB8;
+}
+
+/* 节拍器面板 */
+.metronome-panel {
+  margin: 20rpx 28rpx 0;
+  padding: 28rpx;
+  padding-bottom: calc(28rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.04);
+  flex-shrink: 0;
+  transition: background-color 0.08s ease;
+}
+
+.metronome-panel.pulse {
+  background-color: rgba(0, 86, 179, 0.04);
+}
+
+/* 控制行 */
+.control-row {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.control-item {
+  flex: 1;
+  text-align: center;
+}
+
+.control-label {
+  font-size: 20rpx;
+  color: #8896AB;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.control-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+}
+
+.control-value {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #0D1B2A;
+  font-family: 'DIN Alternate', -apple-system, monospace;
+  min-width: 80rpx;
+  text-align: center;
+}
+
+.adj-btn {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: #F0F3F7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #0056B3;
+  font-weight: 600;
+}
+
+/* 滑块 */
+.slider-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.slider-hint {
+  font-size: 20rpx;
+  color: #9EAAB8;
+  width: 48rpx;
+  text-align: center;
+}
+
+.bpm-slider {
+  flex: 1;
+  margin: 0 12rpx;
+}
+
+/* 状态 */
+.status-row {
+  text-align: center;
+  margin-bottom: 16rpx;
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #0056B3;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+}
+
+/* 按钮 */
+.metro-btn {
+  width: 100%;
+  padding: 10rpx 0;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  border: none;
+  letter-spacing: 2rpx;
+  transition: all 0.2s ease;
+}
+
+.metro-btn.start {
+  background: linear-gradient(135deg, #0056B3, #0088CC);
+  color: #FFFFFF;
+  box-shadow: 0 6rpx 20rpx rgba(0, 86, 179, 0.18);
+}
+
+.metro-btn.stop {
+  background: #D9383A;
+  color: #FFFFFF;
+  box-shadow: 0 6rpx 20rpx rgba(217, 56, 58, 0.15);
+}
+
+.metro-btn::after {
+  display: none;
+}
+
+.copyright {
+  display: block;
+  text-align: center;
+  font-size: 18rpx;
+  color: #9EAAB8;
+  padding: 12rpx 0;
+  flex-shrink: 0;
+}

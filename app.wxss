@@ -1,0 +1,10 @@
+page {
+  background-color: #F5F7FA;
+  color: #1A2333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  box-sizing: border-box;
+}
+
+view, text, scroll-view, swiper, button, slider, video {
+  box-sizing: border-box;
+}
